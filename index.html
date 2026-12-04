@@ -223,6 +223,23 @@
   .calc-total .grand{font-size:1.22rem;font-weight:800;padding-top:10px}
   .calc-total .grand span:last-child{color:var(--orange)}
 
+  /* Tambahan */
+  .addon-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:760px){.addon-grid{grid-template-columns:1fr}}
+  .addon{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--surface);display:flex;flex-direction:column}
+  .addon-tag{align-self:flex-start;background:var(--orange-soft);color:var(--orange);font-weight:800;font-size:.8rem;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+  .addon h3{margin-bottom:6px}
+  .addon .a-price{font-size:1.7rem;font-weight:800;line-height:1.15;margin-bottom:2px}
+  .addon .a-price small{font-size:.92rem;font-weight:600;color:var(--muted)}
+  .addon .a-once{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+  .addon ul{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:10px}
+  .addon li{display:flex;gap:10px;align-items:flex-start;font-size:.96rem}
+  .addon .a-note{margin-top:auto;background:var(--green-soft);border-radius:12px;padding:13px 15px;font-size:.9rem}
+  .addon-total{margin-top:18px;border:1.5px dashed color-mix(in srgb,var(--orange) 55%,var(--line));border-radius:var(--radius);padding:20px 22px;background:var(--surface)}
+  .addon-total h3{margin-bottom:6px}
+  .addon-total p{color:var(--muted)}
+  .addon-total p b{color:var(--ink)}
+
   /* Revisi */
   .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   @media (max-width:880px){.rev-grid{grid-template-columns:1fr}}
@@ -287,6 +304,7 @@
       <a href="#isi-paket">Isi Paket</a>
       <a href="#contoh">Contoh</a>
       <a href="#harga">Harga</a>
+      <a href="#tambahan">Tambahan</a>
       <a href="#revisi">Revisi</a>
       <a href="#faq">FAQ</a>
       <a href="#pesan" class="btn btn-wa btn-sm nav-cta">Pesan Sekarang</a>
@@ -530,7 +548,7 @@
         </div>
         <div class="calc">
           <h3>Hitung sendiri total biayanya</h3>
-          <p>Geser dan pilih sesuai rencana Anda — angka di bawah ini total biaya tahun pertama.</p>
+          <p>Geser dan pilih sesuai rencana Anda — angka di bawah ini total pembayaran awal Anda.</p>
           <fieldset>
             <legend>Alamat website (domain)</legend>
             <div class="radio-row">
@@ -552,20 +570,93 @@
             </div>
             <p style="color:var(--muted);font-size:.88rem">Rp50.000 per putaran revisi tambahan. Kebanyakan usaha cukup dengan 2× revisi gratis.</p>
           </fieldset>
+          <fieldset>
+            <legend>Paket tambahan — WhatsApp Business Siap Pakai (opsional)</legend>
+            <div class="radio-row">
+              <label class="radio-card">
+                <input type="radio" name="addon-wa" value="0" checked />
+                <span><b>Tidak, terima kasih — Rp0</b><span>Landing page saja sudah cukup</span></span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="addon-wa" value="100000" />
+                <span><b>Ya, tambahkan — Rp100.000</b><span>Sekali bayar: pesan sapaan, pesan di luar jam kerja, balasan cepat, katalog, dan label pelanggan</span></span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Paket tambahan — AI Balas Chat Otomatis (opsional)</legend>
+            <div class="radio-row">
+              <label class="radio-card">
+                <input type="radio" name="addon-ai" value="0" checked />
+                <span><b>Tidak, terima kasih — Rp0</b><span>Chat dibalas manual oleh Anda</span></span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="addon-ai" value="500000" />
+                <span><b>Ya, tambahkan — Rp500.000</b><span>Setup Rp300.000 + bulan pertama Rp200.000; bulan berikutnya Rp200.000/bulan selama AI aktif</span></span>
+              </label>
+            </div>
+          </fieldset>
           <div class="calc-total" aria-live="polite">
             <div class="row"><span>Paket landing page (sekali bayar)</span><span>Rp500.000</span></div>
             <div class="row"><span>Hosting (gratis)</span><span>Rp0</span></div>
             <div class="row"><span>Domain tahun pertama</span><span id="ct-domain">Rp0</span></div>
             <div class="row"><span>Revisi tambahan</span><span id="ct-rev">Rp0</span></div>
-            <div class="row grand"><span>Total tahun pertama</span><span id="ct-grand">Rp500.000</span></div>
+            <div class="row"><span>Paket tambahan (sekali bayar + bulan pertama)</span><span id="ct-addon">Rp0</span></div>
+            <div class="row grand"><span>Total pembayaran awal</span><span id="ct-grand">Rp500.000</span></div>
+            <p class="hidden" id="ct-ai-note" style="color:var(--muted);font-size:.88rem;margin-top:10px">Termasuk AI Balas Chat: bulan berikutnya Rp200.000/bulan selama AI aktif.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- TAMBAHAN -->
+  <section id="tambahan">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Paket tambahan — opsional, boleh diambil boleh tidak</h2>
+        <p>Landing page Anda tetap lengkap tanpa paket ini. Paket tambahan hanya untuk usaha yang ingin WhatsApp-nya lebih siap melayani pelanggan. Harganya di luar paket landing page Rp500.000.</p>
+      </div>
+      <div class="addon-grid">
+        <div class="addon">
+          <span class="addon-tag">OPSIONAL</span>
+          <h3>WhatsApp Business Siap Pakai</h3>
+          <div class="a-price">Rp100.000</div>
+          <p class="a-once">Sekali bayar · Tanpa biaya bulanan — fitur-fiturnya gratis dari WhatsApp</p>
+          <ul>
+            <li><span class="v-ic">✓</span> Profil usaha lengkap: foto, alamat, jam buka, deskripsi, dan tautan website</li>
+            <li><span class="v-ic">✓</span> Pesan sapaan otomatis untuk pelanggan yang pertama kali chat</li>
+            <li><span class="v-ic">✓</span> Pesan otomatis di luar jam kerja</li>
+            <li><span class="v-ic">✓</span> Balasan cepat untuk pertanyaan yang sering muncul: harga, jam buka, alamat, cara pesan</li>
+            <li><span class="v-ic">✓</span> Katalog menu / produk lengkap dengan foto dan harga</li>
+            <li><span class="v-ic">✓</span> Label pelanggan — misalnya “Pelanggan Baru”, “Sudah Bayar”, “Perlu Diantar”</li>
+          </ul>
+          <p class="a-note">Yang Anda bayar adalah jasa saya mengaturnya sampai siap pakai. Setelah selesai, tidak ada tagihan lagi untuk paket ini.</p>
+        </div>
+        <div class="addon">
+          <span class="addon-tag">OPSIONAL</span>
+          <h3>AI Balas Chat Otomatis</h3>
+          <div class="a-price">Rp300.000 <small>setup</small> + Rp200.000<small>/bulan</small></div>
+          <p class="a-once">Memakai Meta Business Agent — AI bawaan Meta di WhatsApp Business</p>
+          <ul>
+            <li><span class="v-ic">✓</span> AI membalas chat pelanggan otomatis dari info usaha Anda: menu, harga, jam buka, dan alamat</li>
+            <li><span class="v-ic">✓</span> Saya kumpulkan dan masukkan info usahanya, atur aturan mainnya, lalu uji coba sampai jawabannya benar</li>
+            <li><span class="v-ic">✓</span> Chat yang rumit — pembayaran bermasalah, komplain, pesanan besar — diserahkan ke Anda untuk dibalas manual</li>
+            <li><span class="v-ic">✓</span> Anda bisa memantau semua chat, mengambil alih, dan mematikan AI kapan saja</li>
+            <li><span class="v-ic">✓</span> Cocok untuk usaha yang chat-nya ramai; kalau chat masih sepi, paket WhatsApp Business saja sudah cukup</li>
+          </ul>
+          <p class="a-note"><b>Catatan jujur:</b> kalau AI aktif, pesan sapaan dan pesan di luar jam kerja otomatis digantikan oleh AI — AI menyapa pelanggan dengan bahasanya sendiri. Katalog, label, dan balasan cepat tetap berfungsi seperti biasa.</p>
+        </div>
+      </div>
+      <div class="addon-total">
+        <h3>Kalau ambil semua paket tambahan: Rp600.000</h3>
+        <p>Rinciannya: WhatsApp Business Siap Pakai <b>Rp100.000</b> + setup AI <b>Rp300.000</b> + bulan pertama AI <b>Rp200.000</b>. Bulan berikutnya tinggal <b>Rp200.000/bulan</b> untuk AI-nya saja. Semuanya opsional dan di luar harga landing page Rp500.000 — pesan lewat formulir di bawah, tinggal pilih paket tambahannya.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- REVISI -->
-  <section id="revisi">
+  <section class="alt" id="revisi">
     <div class="wrap">
       <div class="sec-head">
         <h2>Aturan revisi — jelas dari awal, tanpa drama</h2>
@@ -596,7 +687,7 @@
   </section>
 
   <!-- LANGKAH -->
-  <section class="alt">
+  <section>
     <div class="wrap">
       <div class="sec-head">
         <h2>Cara kerjanya — Anda cukup siapkan bahannya</h2>
@@ -611,7 +702,7 @@
   </section>
 
   <!-- FAQ -->
-  <section id="faq">
+  <section class="alt" id="faq">
     <div class="wrap">
       <div class="sec-head">
         <h2>Pertanyaan yang sering diajukan</h2>
@@ -642,6 +733,10 @@
           <div class="faq-body">Sampaikan saja daftar perubahannya. Kalau masih dalam masa revisi gratis, tidak ada biaya. Setelah halaman selesai dan revisi gratis habis, perubahan dihitung per putaran revisi (Rp50.000 per putaran) — jadi paling hemat kalau perubahan dikumpulkan dulu lalu dikirim sekaligus.</div>
         </details>
         <details>
+          <summary>Paket tambahannya wajib diambil?</summary>
+          <div class="faq-body">Tidak wajib sama sekali. Landing page Rp500.000 sudah lengkap tanpa paket tambahan. Paket WhatsApp Business Siap Pakai (Rp100.000 sekali bayar) dan AI Balas Chat Otomatis (setup Rp300.000 + Rp200.000/bulan) hanya untuk usaha yang ingin WhatsApp-nya lebih siap melayani pelanggan — bisa dipesan sekarang, nanti, atau tidak sama sekali. Kalau keduanya diambil, totalnya Rp600.000 termasuk bulan pertama AI; bulan berikutnya Rp200.000/bulan untuk AI-nya. Satu hal yang perlu diketahui: kalau AI aktif, pesan sapaan dan pesan di luar jam kerja otomatis digantikan oleh AI — katalog, label, dan balasan cepat tetap berfungsi seperti biasa.</div>
+        </details>
+        <details>
           <summary>Usaha saya bukan rumah makan, bisa?</summary>
           <div class="faq-body">Bisa. Paket ini cocok untuk bengkel, salon &amp; barbershop, laundry, toko, percetakan, klinik, sampai jasa dan kontraktor. Isi halamannya menyesuaikan: katalog layanan dan harga menggantikan menu makanan.</div>
         </details>
@@ -650,7 +745,7 @@
   </section>
 
   <!-- PESAN -->
-  <section class="alt" id="pesan">
+  <section id="pesan">
     <div class="wrap">
       <div class="sec-head">
         <h2>Pesan landing page untuk usaha Anda</h2>
@@ -698,6 +793,15 @@
             </select>
           </div>
           <div class="field">
+            <label for="f-addon">Paket tambahan (opsional — boleh tidak diambil)</label>
+            <select id="f-addon">
+              <option>Tidak ada — landing page saja</option>
+              <option>WhatsApp Business Siap Pakai (Rp100.000 sekali bayar)</option>
+              <option>AI Balas Chat Otomatis (setup Rp300.000 + Rp200.000/bulan)</option>
+              <option>Keduanya — total Rp600.000 (bulan berikutnya Rp200.000/bulan)</option>
+            </select>
+          </div>
+          <div class="field">
             <label for="f-pesan">Ceritakan sedikit usaha Anda</label>
             <textarea id="f-pesan" placeholder="Contoh: Rumah makan keluarga, andalan nasi liwet dan gurame bakar, buka 09.00–21.00, sering untuk acara rombongan."></textarea>
           </div>
@@ -731,7 +835,7 @@
 <footer>
   <div class="wrap">
     <span><b style="color:var(--ink)">Landing Page UMKM</b> — Jasa pembuatan landing page untuk usaha kecil &amp; menengah · Bekasi, Jawa Barat</span>
-    <span>Pembayaran paket: Rp500.000 sekali bayar · Hosting gratis · Domain opsional ± Rp150.000/tahun</span>
+    <span>Pembayaran paket: Rp500.000 sekali bayar · Hosting gratis · Domain opsional ± Rp150.000/tahun · Paket tambahan opsional mulai Rp100.000</span>
   </div>
 </footer>
 
@@ -764,20 +868,28 @@
   var revNum = document.getElementById('rev-num');
   var ctDomain = document.getElementById('ct-domain');
   var ctRev = document.getElementById('ct-rev');
+  var ctAddon = document.getElementById('ct-addon');
+  var ctAiNote = document.getElementById('ct-ai-note');
   var ctGrand = document.getElementById('ct-grand');
+  function radioVal(name){
+    var radios = document.querySelectorAll('input[name="' + name + '"]');
+    for (var i = 0; i < radios.length; i++){ if (radios[i].checked) return parseInt(radios[i].value, 10); }
+    return 0;
+  }
   function calc(){
-    var domain = 0;
-    var radios = document.querySelectorAll('input[name="domain"]');
-    for (var i = 0; i < radios.length; i++){ if (radios[i].checked) domain = parseInt(radios[i].value, 10); }
+    var domain = radioVal('domain');
+    var addon = radioVal('addon-wa') + radioVal('addon-ai');
     var rev = parseInt(revRange.value, 10) * 50000;
     revNum.textContent = revRange.value + '×';
     ctDomain.textContent = rupiah(domain);
     ctRev.textContent = rupiah(rev);
-    ctGrand.textContent = rupiah(500000 + domain + rev);
+    ctAddon.textContent = rupiah(addon);
+    ctAiNote.classList.toggle('hidden', radioVal('addon-ai') === 0);
+    ctGrand.textContent = rupiah(500000 + domain + rev + addon);
   }
   revRange.addEventListener('input', calc);
-  var radios2 = document.querySelectorAll('input[name="domain"]');
-  for (var j = 0; j < radios2.length; j++){ radios2[j].addEventListener('change', calc); }
+  var allRadios = document.querySelectorAll('input[name="domain"], input[name="addon-wa"], input[name="addon-ai"]');
+  for (var j = 0; j < allRadios.length; j++){ allRadios[j].addEventListener('change', calc); }
   calc();
 
   /* --- Formulir pemesanan --- */
@@ -788,6 +900,7 @@
     var wa = document.getElementById('f-wa').value.trim();
     var kota = document.getElementById('f-kota').value.trim();
     var domain = document.getElementById('f-domain').value;
+    var addon = document.getElementById('f-addon').value;
     var pesan = document.getElementById('f-pesan').value.trim();
     var lines = [
       'Halo, saya mau pesan Paket Landing Page UMKM (Rp500.000).',
@@ -797,7 +910,8 @@
       'Nama saya: ' + (nama || '-'),
       'Nomor WhatsApp: ' + (wa || '-'),
       'Kota / area usaha: ' + (kota || '-'),
-      'Pilihan alamat website: ' + domain
+      'Pilihan alamat website: ' + domain,
+      'Paket tambahan: ' + addon
     ];
     if (pesan) { lines.push('', 'Tentang usaha saya:', pesan); }
     lines.push('', 'Mohon info langkah berikutnya. Terima kasih.');
